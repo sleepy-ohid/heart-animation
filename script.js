@@ -27,7 +27,7 @@ gui.add(config,"particleCount",100,1200,10);
 gui.add(config,"speed",0.2,5,0.1);
 gui.add(config,"glow",0,50,1);
 gui.add(config,"trail",0.01,0.3,0.01);
-gui.add(config,"heartScale",10,30,1);
+gui.add(config,"heartScale",5,30,1);
 
 let heart=[];
 
