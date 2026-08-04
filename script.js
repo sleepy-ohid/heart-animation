@@ -16,11 +16,10 @@ const config={
     speed:2.8,
     glow:23,
     trail:0.1,
-    heartScale:7,
-  
+    heartScale:13
 };
 
-const gui=new dat.GUI(wide: 300);
+const gui=new dat.GUI();
 
 gui.addColor(config,"color").name("Color");
 gui.add(config,"size",1,2);
@@ -28,7 +27,7 @@ gui.add(config,"particleCount",100,1200,10);
 gui.add(config,"speed",0.2,5,0.1);
 gui.add(config,"glow",0,50,1);
 gui.add(config,"trail",0.01,0.3,0.01);
-gui.add(config,"heartScale",4,20,1);
+gui.add(config,"heartScale",10,30,1);
 
 let heart=[];
 
