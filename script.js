@@ -16,10 +16,13 @@ const config={
     speed:2.8,
     glow:23,
     trail:0.1,
-    heartScale:8
+    heartScale:7,
+    centerX:0.5,
+    centerY:0.5,
+    overallScale:0.7
 };
 
-const gui=new dat.GUI();
+const gui=new dat.GUI(wide: 300);
 
 gui.addColor(config,"color").name("Color");
 gui.add(config,"size",1,2);
@@ -27,7 +30,10 @@ gui.add(config,"particleCount",100,1200,10);
 gui.add(config,"speed",0.2,5,0.1);
 gui.add(config,"glow",0,50,1);
 gui.add(config,"trail",0.01,0.3,0.01);
-gui.add(config,"heartScale",5,30,1);
+gui.add(config,"heartScale",4,20,1);
+gui.add(config, "overallScale", 0.3, 1.5, 0.01);
+gui.add(config, "centerX", 0, 1, 0.01);
+gui.add(config, "centerY", 0, 1, 0.01);
 
 let heart=[];
 
@@ -47,8 +53,8 @@ function createHeart(){
         -Math.cos(4*t);
 
         heart.push({
-            x:x*config.heartScale,
-            y:-y*config.heartScale
+            x:x*config.heartScale*config.overallScale,
+            y:-y*config.heartScale*config.overallScale
         });
 
     }
