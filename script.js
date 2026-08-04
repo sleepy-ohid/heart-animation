@@ -11,6 +11,7 @@ window.addEventListener("resize",resize);
 
 const config={
     color:"#00ff66",
+    multiColor:true,
     size:1,
     particleCount:1000,
     speed:2.8,
@@ -19,9 +20,15 @@ const config={
     heartScale:6
 };
 
+// same palette as the lotus flower artifact
+const palette=["#f5c518","#2ecc71","#4d6bf0","#e0455a"];
+
 const gui=new dat.GUI();
 
-gui.addColor(config,"color").name("Color");
+gui.add(config,"multiColor").name("Multi-color").onChange(()=>{
+    particles.forEach(p=>p.reset());
+});
+gui.addColor(config,"color").name("Color (if off)");
 gui.add(config,"size",1,2);
 gui.add(config,"particleCount",100,1200,10);
 gui.add(config,"speed",0.2,5,0.1);
@@ -88,6 +95,11 @@ class Particle{
         this.life=
         Math.random()*150+50;
 
+        this.color=
+        config.multiColor
+            ? palette[Math.floor(Math.random()*palette.length)]
+            : config.color;
+
     }
 
     update(){
@@ -115,9 +127,9 @@ draw(){
 
     ctx.beginPath();
 
-    ctx.fillStyle=config.color;
+    ctx.fillStyle=this.color;
 
-    ctx.shadowColor=config.color;
+    ctx.shadowColor=this.color;
     ctx.shadowBlur=config.glow;
 
     ctx.arc(
