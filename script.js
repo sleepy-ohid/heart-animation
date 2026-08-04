@@ -17,9 +17,7 @@ const config={
     glow:23,
     trail:0.1,
     heartScale:7,
-    centerX:0.5,
-    centerY:0.5,
-    overallScale:0.7
+  
 };
 
 const gui=new dat.GUI(wide: 300);
@@ -53,8 +51,8 @@ function createHeart(){
         -Math.cos(4*t);
 
         heart.push({
-            x:x*config.heartScale*config.overallScale,
-            y:-y*config.heartScale*config.overallScale
+            x:x*config.heartScale,
+            y:-y*config.heartScale
         });
 
     }
