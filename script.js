@@ -16,7 +16,7 @@ const config={
     speed:2.8,
     glow:23,
     trail:0.1,
-    heartScale:13
+    heartScale:8
 };
 
 const gui=new dat.GUI();
