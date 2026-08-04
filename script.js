@@ -29,9 +29,6 @@ gui.add(config,"speed",0.2,5,0.1);
 gui.add(config,"glow",0,50,1);
 gui.add(config,"trail",0.01,0.3,0.01);
 gui.add(config,"heartScale",4,20,1);
-gui.add(config, "overallScale", 0.3, 1.5, 0.01);
-gui.add(config, "centerX", 0, 1, 0.01);
-gui.add(config, "centerY", 0, 1, 0.01);
 
 let heart=[];
 
