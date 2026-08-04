@@ -16,7 +16,7 @@ const config={
     speed:2.8,
     glow:23,
     trail:0.1,
-    heartScale:13
+    heartScale:6
 };
 
 const gui=new dat.GUI();
@@ -27,7 +27,10 @@ gui.add(config,"particleCount",100,1200,10);
 gui.add(config,"speed",0.2,5,0.1);
 gui.add(config,"glow",0,50,1);
 gui.add(config,"trail",0.01,0.3,0.01);
-gui.add(config,"heartScale",10,30,1);
+gui.add(config,"heartScale",2,30,1).onChange(()=>{
+    createHeart();
+    particles.forEach(p=>p.reset());
+});
 
 let heart=[];
 
